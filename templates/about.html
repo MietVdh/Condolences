@@ -1,22 +1,29 @@
-{% extends "layout.html" %} 
+{% extends "layout.html" %}
 
-{% block title %}Condolences {% endblock %}
+{% block title %}{{ _("Condolences") }} {% endblock %}
 
-{% block header %}About {% endblock %}
+{% block header %}{{ _("About") }} {% endblock %}
 
-{% block body %} 
-<h1 class="title">About</h1>
-<p>This website is meant for clients of <a href="https://begrafenissen-rummens.be/">Begrafenissen Rummens</a> in Tienen, Belgium.
-Using your personal condolences link, you can generate a printer-friendly list of all the messages you received.
-Simply enter your link, and choose whether you would like the date (and time) added to the messages.</p><br>
-<p>In some cases, some of your replies to messages might get listed as if they were a message of their own.
-    For this reason, you have the option of specifiying names of people whose messages should not be included. 
-    You can list the names of the people who replied to messages, to filter out their messages from the list.
-</p><br>
-<p>When you click 'Submit', the list of messages will be generated. This might take a few moments. Once you are on the page
-    with the messages, you can print them: simply choose 'print' in your browser menu (or Ctrl + P). 
-    You probably want to uncheck the 'headers and footers' option. 
-    You can then print on paper, or choose 'Print to PDF' as your printer, to save the messages in PDF format.
+{% block body %}
+<h1 class="title">{{ _(About) }}</h1>
+<p>
+    {{ _("This website is meant for clients of Begrafenissen Rummens in Tienen, Belgium.") }}
+    {{ _("Using your personal condolences link, you can generate a printer-friendly list of all the messages you received.") }}
+    {{ _("Simply enter your link, and choose whether you would like the date (and time) added to the messages.") }}
+</p>
+<br>
+<p>
+    {{ _("In some cases, some of your replies to messages might get listed as if they were a message of their own.") }}
+    {{ _("For this reason, you have the option of specifiying names of people whose messages should not be included.") }}
+    {{ _("You can list the names of the people who replied to messages, to filter out their messages from the list.") }}
+</p>
+<br>
+<p>
+    {{ _("When you click 'Submit', the list of messages will be generated.") }}
+    {{ _("This might take a few moments.") }}
+    {{ _("Once you are on the page with the messages, you can print them: simply choose 'print' in your browser menu (or Ctrl + P).") }}
+    {{ _("You probably want to uncheck the 'headers and footers' option.") }}
+    {{ _("You can then print on paper, or choose 'Print to PDF' as your printer, to save the messages in PDF format.") }}
 </p>
 
 {% endblock %}

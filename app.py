@@ -2,8 +2,16 @@ from flask import Flask, render_template, request
 import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
+from flask_babel import Babel, _
+from config import Config
+
+
+def get_locale():
+    return request.accept_languages.best_match(app.config['LANGUAGES'])
 
 app = Flask(__name__)
+app.config.from_object(Config)
+babel = Babel(app, locale_selector=get_locale)
 
 @app.route("/")
 def index():
@@ -17,7 +25,7 @@ def about():
 def condolences():
 
     if request.method == "GET":
-        return render_template("error.html", error_message="To see your messages, please go to the homepage and enter your URL")
+        return render_template("error.html", error_message=_("To see your messages, please go to the homepage and enter your URL"))
 
 
     demo = False
@@ -44,7 +52,6 @@ def condolences():
         base_tag = soup.find("base", href=True)
         image_base = urljoin(r.url, base_tag["href"]) if base_tag else r.url
         PHOTO_URL = urljoin(image_base, PHOTO["src"])
-        # PHOTO_URL = PHOTO['src']
 
         NAME = soup.find(class_='deceased-name').text
 
@@ -116,9 +123,17 @@ def condolences():
                     # print id of comments that do not get added to file
                     print(comment['id'])
                     continue
+
         print(len(condolences_list))
+
     except:
-        return render_template("error.html", error_message="Please make sure you entered the correct URL and try again.")
-    # print_condolences(src_url, excl_auth)
-    return render_template("condolences.html", dec_name=NAME, dec_dob=BIRTH_DATE, dec_dod=DEATH_DATE,
-    comments=condolences_list, picture_url=PHOTO_URL)
+        return render_template("error.html", error_message=_("Please make sure you entered the correct URL and try again."))
+
+    return render_template(
+        "condolences.html",
+        dec_name=NAME,
+        dec_dob=BIRTH_DATE,
+        dec_dod=DEATH_DATE,
+        comments=condolences_list,
+        picture_url=PHOTO_URL
+    )

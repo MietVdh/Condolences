@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Condolences</title>
+    <title>{{ _("Condolences") }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
     <link rel="stylesheet" href="../static/styles.css">
   </head>
@@ -11,26 +11,26 @@
     <section class="hero is-dark">
         <div class="hero-body">
           <p class="title">
-            Condolences
+            {{ _("Condolences") }}
           </p>
         </div>
         <nav class="navbar is-transparent" role="navigation">
           <div id="mainnavbar" class="navbar-menu is-active">
             <div class="navbar-start">
               <a class="navbar-item" href="/">
-                Home
+                {{ _("Home") }}
               </a>
               <a class="navbar-item" href="/about">
-                About
+                {{ _("About") }}
               </a>
             </div>
         </nav>
-        
+
     </section>
     <section class="section">
         <div class="container">
         <h1 class="title">
-            
+
         </h1>
         <div class="container">
             {% block body %}
